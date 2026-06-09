@@ -1,0 +1,132 @@
+#editar.js
+
+<html lang="pt-br">
+<head>
+
+    <!-- Define padrão de caracteres (acentos funcionando) -->
+    <meta charset="UTF-8">
+
+    <!-- Permite que o site funcione bem em celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Registro</title>
+
+</head>
+<body>
+
+    <!-- Título da página -->
+    <h1>Editar Registro</h1>
+
+    <!--
+        FORMULÁRIO DE EDIÇÃO
+
+        action="/atualizar"
+        Quando clicar no botão, os dados serão enviados
+        para a rota /atualizar no servidor.
+
+        method="post"
+        Os dados serão enviados usando POST.
+    -->
+    <form action="/atualizar" method="post">
+
+
+        <!-- Campo ID -->
+        <label>ID:</label>
+
+        <!--
+            value="<%= registro.id %>"
+
+            Aqui estamos usando EJS para mostrar
+            o ID do cliente que veio do banco.
+
+            No servidor enviamos assim:
+
+            res.render("editar", { registro })
+
+            então o EJS consegue acessar:
+
+            registro.id
+            registro.nome
+            registro.idade
+
+            readonly
+            significa que o usuário não pode alterar o valor.
+        -->
+        <input
+            type="number"
+            id="id"
+            name="id"
+            value="<%= registro.id %>"
+            readonly
+        >
+
+        <br><br>
+
+
+        <!-- Campo Nome -->
+        <label>Nome:</label>
+
+        <!--
+            value="<%= registro.nome %>"
+
+            Mostra o nome atual do cliente
+            para que o usuário possa editar.
+        -->
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            value="<%= registro.nome %>"
+            required
+        >
+
+        <br><br>
+
+
+        <!-- Campo Idade -->
+        <label>Começo:</label>
+
+        <!--
+            Também preenche automaticamente com
+            a idade que veio do banco.
+        -->
+        <input
+            type="time"
+            id="comeco"
+            name="comeco"
+            value="<%= registro.comeco %>"
+        >
+
+        <br><br>
+
+        <!-- Campo Idade -->
+        <label>Final:</label>
+
+        <!--
+            Também preenche automaticamente com
+            a idade que veio do banco.
+        -->
+        <input
+            type="time"
+            id="final"
+            name="final"
+            value="<%= registro.final %>"
+        >
+
+        <br><br>
+
+        <!--
+            Botão que envia o formulário
+
+            Quando clicado:
+
+            HTML → envia os dados
+            Express → recebe em req.body
+            Banco → faz UPDATE
+        -->
+        <button type="submit">Atualizar</button>
+
+    </form>
+
+</body>
+</html>

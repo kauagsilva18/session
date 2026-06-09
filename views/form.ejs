@@ -1,0 +1,105 @@
+#form.js
+
+<html lang="pt-br">
+<head>
+
+    <!-- Define o padrão de caracteres (acentos funcionando) -->
+    <meta charset="UTF-8">
+
+    <!-- Faz a página funcionar bem em celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário</title>
+
+</head>
+<body>
+
+    <!-- Título da página -->
+    <h1>Meu primeiro formulário</h1>
+
+    <!--
+        FORMULÁRIO HTML
+
+        action → define para qual rota os dados serão enviados
+        method → define o tipo de requisição (GET ou POST)
+
+        Nesse caso os dados serão enviados para:
+
+        /adicionar_registro
+    -->
+    <form action="/adicionar_registro" method="post">
+
+        <!-- Campo de nome -->
+        <label>Nome:</label>
+
+        <!--
+            input type="text"
+
+            Campo de texto para digitar o nome.
+
+            name="nome"
+
+            O atributo NAME é MUITO IMPORTANTE,
+            pois é ele que define o nome do dado
+            que será enviado para o servidor.
+
+            No Node.js recebemos assim:
+
+            req.body.nome
+        -->
+        <input type="text" id="nome" name="nome" required>
+
+        <br><br>
+
+        <!-- Campo de idade -->
+        <label>Começo:</label>
+
+        <!--
+            input type="number"
+
+            Permite apenas números.
+
+            name="idade"
+
+            No servidor Node.js o valor chegará como:
+
+            req.body.idade
+        -->
+        <input type="time" id="comeco" name="comeco">
+
+                <!-- Campo de idade -->
+        <label>final:</label>
+
+        <!--
+            input type="number"
+
+            Permite apenas números.
+
+            name="idade"
+
+            No servidor Node.js o valor chegará como:
+
+            req.body.idade
+        -->
+        <input type="time" id="final" name="final">
+
+
+        <br><br>
+
+        <!--
+            Botão de envio do formulário
+
+            type="submit" envia os dados do formulário
+            para o servidor
+        -->
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <br>
+
+    <!-- Link para voltar para a página principal -->
+    <a href="/">Voltar para a lista</a>
+
+</body>
+</html>

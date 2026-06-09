@@ -1,0 +1,131 @@
+##index.js
+
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Faz o site funcionar bem em celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu primeiro Site</title>
+
+    <script>
+        /*
+            Função chamada antes de deletar um cliente.
+
+            confirm() é uma função do JavaScript que mostra
+            uma caixa de confirmação para o usuário.
+
+            Se o usuário clicar em OK → retorna true
+            Se clicar em Cancelar → retorna false
+
+            Quando retorna false o formulário não é enviado.
+        */
+        function confirmDelete() {
+            return confirm('Você tem certeza que deseja deletar este estudo?');
+        }
+    </script>
+
+</head>
+<body>
+
+    <!--
+        <%= %> é usado no EJS para mostrar uma variável.
+
+        Essa variável vem do servidor Node.js.
+
+        No código do servidor enviamos assim:
+
+        res.render("index", { titulo, registros })
+    -->
+    <h1> <%= titulo %> </h1>
+
+
+    <!-- Tabela para mostrar os clientes -->
+    <table border="1">
+
+        <!-- Cabeçalho da tabela -->
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Começo</th>
+            <th>Final</th>
+            <th>Editar / Deletar</th>
+        </tr>
+
+        <!--
+            <% %> executa código JavaScript dentro do EJS
+
+            Aqui estamos percorrendo todos os registros
+            que vieram do banco de dados.
+
+            registros é um array de clientes.
+        -->
+        <% registros.forEach(registro => { %>
+
+            <tr>
+
+                <!-- Mostra o ID do cliente -->
+                <td><%= registro.id %></td>
+
+                <!-- Mostra o nome -->
+                <td><%= registro.nome %></td>
+
+                <!-- Mostra a idade -->
+                <td><%= registro.comeco %></td>
+
+                <td><%= registro.final %></td>
+
+                <td>
+
+                    <!--
+                        Botão editar
+
+                        Aqui estamos passando o ID do cliente
+                        pela URL.
+
+                        Exemplo da URL gerada:
+                        /editar/3
+                    -->
+                    <a href="/editar/<%= registro.id %>">
+                        <button>Editar</button>
+                    </a>
+
+
+                    <!--
+                        Formulário para deletar
+
+                        action → rota que será chamada
+                        method → método HTTP
+
+                        Quando o usuário clicar em deletar,
+                        o JavaScript confirmDelete() será executado.
+                    -->
+                    <form action="/deletar/<%= registro.id %>" method="get" onsubmit="return confirmDelete()">
+
+                        <button type="submit">Deletar</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        <% }) %>
+
+    </table>
+
+
+    <br>
+    <br>
+
+    <!--
+        Botão para abrir o formulário de cadastro
+        Vai para a rota /form
+    -->
+    <a href="/form">
+        <button>Criar novo Registro</button>
+    </a>
+
+</body>
+</html>
